@@ -1,31 +1,34 @@
 const process = require('node:process');
 const {
+	activeWindow: activeWindowMacOS,
+	openWindows: openWindowsMacOS,
 	activeWindowSync: activeWindowSyncMacOS,
 	openWindowsSync: openWindowsSyncMacOS
 } = require('./lib/macos.js');
 const {
+	activeWindow: activeWindowLinux,
+	openWindows: openWindowsLinux,
 	activeWindowSync: activeWindowSyncLinux,
 	openWindowsSync: openWindowsSyncLinux
 } = require('./lib/linux.js');
 const {
+	activeWindow: activeWindowWindows,
+	openWindows: openWindowsWindows,
 	activeWindowSync: activeWindowSyncWindows,
 	openWindowsSync: openWindowsSyncWindows,
 } = require('./lib/windows.js');
 
 async function activeWindow(options) {
 	if (process.platform === 'darwin') {
-		const {activeWindow} = await import('./lib/macos.js');
-		return activeWindow(options);
+		return activeWindowMacOS(options);
 	}
 
 	if (process.platform === 'linux') {
-		const {activeWindow} = await import('./lib/linux.js');
-		return activeWindow(options);
+		return activeWindowLinux(options);
 	}
 
 	if (process.platform === 'win32') {
-		const {activeWindow} = await import('./lib/windows.js');
-		return activeWindow(options);
+		return activeWindowWindows(options);
 	}
 
 	throw new Error('macOS, Linux, and Windows only');
@@ -49,18 +52,15 @@ function activeWindowSync(options) {
 
 async function openWindows(options) {
 	if (process.platform === 'darwin') {
-		const {openWindows} = await import('./lib/macos.js');
-		return openWindows(options);
+		return openWindowsMacOS(options);
 	}
 
 	if (process.platform === 'linux') {
-		const {openWindows} = await import('./lib/linux.js');
-		return openWindows(options);
+		return openWindowsLinux(options);
 	}
 
 	if (process.platform === 'win32') {
-		const {openWindows} = await import('./lib/windows.js');
-		return openWindows(options);
+		return openWindowsWindows(options);
 	}
 
 	throw new Error('macOS, Linux, and Windows only');
