@@ -1,0 +1,5 @@
+node_modules/
+build-tmp-napi-v9/
+main
+.build/
+.DS_Store
