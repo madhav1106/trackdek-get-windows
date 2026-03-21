@@ -10,7 +10,7 @@ Works on macOS 10.14+, Linux ([note](#linux-support)), and Windows 7+.
 npm install get-windows
 ```
 
-**[This is an ESM package which requires you to use ESM](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c)**
+<!-- **[This is an ESM package which requires you to use ESM](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c)** -->
 
 ## Usage
 
